@@ -148,8 +148,44 @@ Actual validation: Pending.
 
 ### Response from Claude
 
+Keep them. Integration only adds columns, and dropping or imputing rows belongs to the cleaning step. The left join already keeps these trips, as long as the lookup contains rows for 264 and 265.
+
+One catch: in the TLC file, the "N/A" strings in Borough, Zone and service_zone are read by `pd.read_csv` as NaN by default. To keep them as visible labels instead of hidden missing values, read the lookup like this:
+
+```python
+zones = pd.read_csv("taxi_zone_lookup.csv", keep_default_na=False)
+```
+
+Then check how many trips are affected, without changing anything:
+
+```python
+for name, df in [("train", train), ("test", test)]:
+    for side in ["PU", "DO"]:
+        n = df[f"{side}LocationID"].isin([264, 265]).sum()
+        print(name, side, n, f"{n/len(df):.2%}")
+
+# IDs in trips that are missing from the lookup (should be 0 matches lost)
+print(train.filter(like="_Borough").isna().sum())
+print(train.loc[train["PULocationID"].isin([264, 265]),
+                ["PULocationID", "PU_Borough", "PU_Zone", "PU_service_zone"]].drop_duplicates())
+```
+
+Notes:
+- Leave the values as they come from the lookup. Do not replace them with a guessed borough.
+- Later steps will have a problem with these IDs. Zone-to-zone distance has no real zone centroid for 264 and 265, so those trips will get a missing distance. Decide how to handle them in the cleaning step (drop, impute, or flag).
+- Do the same for train and test, and note the share of such trips per year, since a shift between 2024 and 2025 would matter later.
+
+
 ### Response from ChatGPT
+
+Keep every trip with pickup or drop-off ID 264 or 265. Use the same left joins and preserve the original IDs so you can distinguish “Unknown” from “Outside of NYC.”
+
+Keep the borough value exactly as supplied in the lookup, including a missing value or placeholder. Both IDs exist in the lookup, so a missing borough for either one does not indicate a failed join.
 
 ### Chosen response
 
+Both LLMs agreed that I should keep all trips containing location IDs 264 and 265. This is because cleaning comes after integration. I am going with ChatGPT's response because it recommends preserving the original lookup values and explains that a missing borough does not necessarily mean the join failed. 
+
 ### What I changed and why
+
+I wont follow Claude's recommendation of changing how missing values are read from the lookup because I want to preserve the RAW dat. I will however use its suggestion on how to count how many trips contain IDs 264 and 265 in both the train and test set. Instead of checking for missing borough values to find failed joins, I will check whether the pickup and dropoff location IDs exist in the lookup directly.
