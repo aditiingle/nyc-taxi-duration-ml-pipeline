@@ -291,3 +291,27 @@ Both LLMs gave my expected answer: use the weather at the pickup hour, because a
 ### What I changed and why
 
 Claude says only "a few trips" cross an hour boundary and that the difference is "negligible". My validation shows that about 27% of trips end in a later hour than they start (26.83% of train and 26.94% of test), so it is not a few trips. That is another reason to use only the pickup hour: averaging over the trip would change the weather for about a quarter of our trips using information from after the pickup. I didn't add ChatGPT's next-hour weather experiment, because it assumes we have a forecast, and adding features is a transformation step. ChatGPT's code adds a weather_hour column and keeps it, while our add_weather drops the helper column after the join.
+
+## Prompt 4:
+
+I worked directly with Claude for the code of this task. I gave it the Task 2.4 card and our master notebook and asked it to write load_weather() and add_weather() in the same style as Massimo's and Adja's cells, plus one validation cell per prompt, and to run them on our real trips to get the validation numbers. I also asked it to write prompts 1 to 3 in the same style as the other tasks, and it helped me draft the Validation, Chosen response and What I changed sections from the numbers and the two LLMs' answers.
+
+### Validation
+
+I expected a left join on the pickup hour that keeps all 400,000 trips per year and doesn't create duplicates. I ran the notebook in Colab from top to bottom: both years keep 400,000 rows and a unique trip_id, every month has 744 or 720 hours with no duplicate hours, and every in-month pickup finds a weather row.
+
+### Response from Claude
+
+The code in the notebook section "Task 2.4 Hourly Weather - Mayar": load_weather(), add_weather() and the validation cells for prompts 1 to 3.
+
+### Response from ChatGPT
+
+Not asked for this part.
+
+### Chosen response
+
+Claude's code, since I only worked with Claude for this part.
+
+### What I changed and why
+
+I reworded the code before adding it to the notebook, so it reads like the rest of our sections. I checked that it still gives the same results: 400,000 rows per year after the join, 744 or 720 hours per month, and only the 5 train and 1 test pickups outside their file's month without weather.
