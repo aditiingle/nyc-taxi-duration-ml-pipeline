@@ -1,14 +1,12 @@
 # Task 2.2 – Join the taxi zone lookup (Massimo R)
 
-## Prompt 1: Decide
+## Prompt 1: 
 
-Here are the trips and zone lookup schemas [paste dtypes and 3 rows of each]. Which key and join type should we use, and how do we join the same lookup for both pickup and drop-off without the columns overwriting each other?
-
-Plain text, code in code blocks, short answers.
+I have two taxi trip dataframes, train (2024) and test (2025), with 400,000 rows each. Both contain PULocationID and DOLocationID as int32. My taxi zone lookup has 265 rows and contains LocationID (int64), Borough, Zone and service_zone. Which key and join type should I use, and how can I join the same lookup for both pickup and drop-off locations without overwriting the columns or losing any trips?
 
 ### Validation
 
-Expected answer before asking: Use LocationID as the lookup key and perform two left joins using PULocationID and DOLocationID. Use pickup_ and dropoff_ prefixes to avoid overlapping column names. Preserve all rows.
+I think I should use two left joins because I want to keep all the trips in both datasets. I'll join PULocationID and DOLocationID with LocationID and rename the lookup columns using pickup and dropoff prefixes. I'll validate this by checking that both dataframes still have 400,000 rows after the joins and that trip_id is still unique.
 
 Actual validation: Pending.
 
@@ -22,15 +20,15 @@ Actual validation: Pending.
 
 ---
 
-## Prompt 2: Confirm
+## Prompt 2:
 
-Which functional dependencies should hold in the zone lookup? Can we join on the zone name instead of the ID?
+My taxi zone lookup contains LocationID, Borough, Zone and service_zone. Which functional dependencies should hold in this dataset? Can I join on the zone name instead of the location ID?
 
 Plain text, code in code blocks, short answers.
 
 ### Validation
 
-Expected answer before asking: LocationID determines Borough, Zone and service_zone. Zone names may repeat, so Zone does not uniquely determine LocationID. Validate using Lab 3 and the actual zone lookup data.
+Based on what we learned in Lab 3 about functional dependencies, I think LocationID should determine Borough, Zone and service_zone. I don't think Zone determines LocationID because different locations could have the same zone name. I'll validate this by checking for functional dependency violations in the actual lookup dataset.
 
 Actual validation: Pending.
 
@@ -44,15 +42,15 @@ Actual validation: Pending.
 
 ---
 
-## Prompt 3: Decide
+## Prompt 3: 
 
-Zones 264 (Unknown) and 265 (Outside of NYC) have no real borough. What should we do with them at integration time?
+The taxi zone lookup contains zones 264 (Unknown) and 265 (Outside of NYC), which don't have a real borough. What should I do with trips containing these location IDs during integration?
 
 Plain text, code in code blocks, short answers.
 
 ### Validation
 
-Expected answer before asking: Keep all trips and their original lookup labels. Do not clean or remove rows during integration.
+I think I should keep these trips because our team is not cleaning the data until after integration and the baseline model should use the raw integrated data. I'll check how many trips contain these IDs without removing or modifying them.
 
 Actual validation: Pending.
 
