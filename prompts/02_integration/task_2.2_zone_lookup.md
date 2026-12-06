@@ -83,15 +83,54 @@ Plain text, code in code blocks, short answers.
 
 Based on what we learned in Lab 3 about functional dependencies, I think LocationID should determine Borough, Zone and service_zone. I don't think Zone determines LocationID because different locations could have the same zone name. I'll validate this by checking for functional dependency violations in the actual lookup dataset.
 
-Actual validation: Pending.
 
 ### Response from Claude
 
+Functional dependencies that should hold:
+
+- LocationID → Borough, Zone, service_zone. LocationID is the primary key, so it determines every other column.
+- Zone → Borough is expected to hold in principle, but not guaranteed (see below).
+- Borough → service_zone does not hold. For example, Manhattan has both "Yellow Zone" and "Boro Zone" zones, and Queens has "Boro Zone" plus "Airports".
+- Zone → LocationID does not hold reliably, so Zone is not a key.
+
+Can you join on zone name? No. Reasons:
+- The trip data only contains PULocationID and DOLocationID, so there is no zone name in the trips to join on.
+- Zone names are not unique. For example, "Governor's Island/Ellis Island/Liberty Island" appears under several LocationIDs (103, 104, 105), and "Corona" appears under two IDs (56, 57). A join on name would duplicate trips.
+- Names are free text and can differ in spelling or spacing, so matches can fail.
+- IDs 264 and 265 both have names that are "Unknown" or missing (Zone can be NaN for 264/265), which makes name matching ambiguous.
+
+Check the dependencies in your file:
+
+```python
+# LocationID must be unique (key)
+print(zones["LocationID"].is_unique)
+
+# Zone -> LocationID: which zone names are duplicated?
+dup = zones[zones.duplicated("Zone", keep=False)].sort_values("Zone")
+print(dup)
+
+# Borough -> service_zone: should be False (many service zones per borough)
+print(zones.groupby("Borough")["service_zone"].nunique())
+
+# Zone -> Borough: any zone name mapping to more than one borough?
+print((zones.groupby("Zone")["Borough"].nunique() > 1).any())
+```
+
+Use LocationID as the join key. It is the only column that uniquely identifies a row.
+
 ### Response from ChatGPT
+
+`LocationID → Borough, Zone, service_zone` should hold. Each location ID is the lookup’s primary key and should appear exactly once.
+
+Use the location ID for both joins. Zone names can repeat across IDs, so `Zone → LocationID` is not guaranteed. Joining on a repeated name could duplicate trips. Match `PULocationID` and `DOLocationID` separately to `LocationID` using left joins.
 
 ### Chosen response
 
+Both LLMs agree that LocationID should determine Borough, Zone, and service_zone and that joining on zone names could duplicate trips. I liked Claude's response more because it gave me examples of repeated zone names and provided some test code to check the functional dependencies in the actual dataset
+
 ### What I changed and why
+
+The code Claude gave checked each functional dependency separately. I made a function which is similar to what we did in Lab 3. This function can then be reused throughout our group project by everyone. 
 
 ---
 
