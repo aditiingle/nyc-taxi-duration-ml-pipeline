@@ -125,9 +125,11 @@ Nothing changed. I'm keeping Claude's note that January 9, 2025 (national day of
  
  
 ## Prompt 3:
- 
-My trips are in two dataframes, train_weather (2024) and test_weather (2025), 400,000 rows each, with trip_id, year, month and the raw TLC columns, including tpep_pickup_datetime as datetime64. Write two pandas functions in the same style as this one from our notebook: [paste the add_weather function]. load_holidays(years) reads the files DATA_PATH + f"holidays/holidays_{year}.json", which are saved responses from the Nager.Date API (https://date.nager.at/api/v3/PublicHolidays/{year}/US). Here are the first 2 records: [paste output]. It keeps only nationwide holidays (global = true) and returns one row per date, combining names if two holidays share a date. add_holidays(trips, holidays) left joins on the pickup date with validate="m:1", adds is_holiday as 0/1 with 0 for non-holidays, never edits its input, prints the shape before and after, and asserts the row count is unchanged and trip_id is still unique. Give each function a one-line docstring.
- 
+
+My trips are in two dataframes, train_weather (2024) and test_weather (2025), 400,000 rows each, with trip_id and tpep_pickup_datetime (datetime64). The holiday data is in DATA_PATH + f"holidays/holidays_{year}.json", saved from the Nager.Date API: a list of records with date ("2024-01-01"), name, and global (True for nationwide holidays).
+
+Write two pandas functions. load_holidays(years) keeps only nationwide holidays and returns one row per date, combining names if two holidays share a date. add_holidays(trips, holidays) left joins on the pickup date with validate="m:1", adds is_holiday as 0/1, never edits its input, prints the shape before and after, and asserts the row count is unchanged and trip_id is still unique. Give each function a one-line docstring.
+
 ### Validation
  
 I think I'll get pd.read_json for each year's file, a filter on global == True, pd.to_datetime on the date and a groupby to remove duplicate dates. Then a merge on tpep_pickup_datetime.dt.normalize() with how="left" and validate="m:1", and is_holiday filled with 0, like add_weather does with pickup_hour.
