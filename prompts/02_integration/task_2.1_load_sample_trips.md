@@ -42,7 +42,7 @@ This assumes external datasets, such as weather and taxi zones, only enrich exis
 
 For 12 months, you will have 1.2 million trips, which is a reasonable starting point for model development.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both Claude and ChatGPT told me to sample before integrating so I'll use both the responses. Claude gave more about when its better to sample after joining but it doesn't apply because I haven't integrated any weather data right now. 
 
@@ -97,7 +97,7 @@ However, congestion pricing may affect traffic and trip duration. You could late
 
 For now, simply dropping the column is perfectly reasonable, assuming you are predicting trip duration before the trip begins.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs told me to drop the column, and I think I should. 
 
@@ -162,7 +162,7 @@ This approach assumes fewer than one million sampled trips per year and consiste
 
 Keep `trip_id` as an identifier for tracking and joining, but exclude it from model training.
 
-### Chosen response
+### Chosen response (human judgment)
 
 I went with Claude's response because it gave me the code I needed to concat my 4 dataframes for each year. Also, Claude gave IDs that made it really easy to see which dataset the record came from with 2024_07_000123 I can easily see the month was 07.
 

@@ -161,7 +161,7 @@ Important: January 2024 weather must never be matched with January 2025 trips.
 
 Keep everything in New York local time for these selected months. There is no need to convert the taxi timestamps to UTC.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs gave my expected answer: request the weather with timezone=America/New_York, floor each pickup time to the hour and do a left join. Both also said there is no daylight-saving change in our months, because the clocks change in March and November. My notebook check agrees: every day has 24 hours and every month has 744 or 720 hours. I went with Claude's response because it is shorter, gives the exact daylight-saving dates for both years, and explains what goes wrong without the timezone parameter (the times would be off by 4 or 5 hours).
 
@@ -230,7 +230,7 @@ Compare RMSE on your 2025 test set.
 
 Weather is likely to provide less predictive power than pickup hour, pickup zone, drop-off zone, trip distance and day of week. Don't expect weather alone to dramatically improve your model.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs agreed that one point is enough for a first model. I went with Claude's response. It recommends a small set of 4 to 6 variables, close to my expected answer, and it explains why one point is enough: Open-Meteo's grid is about 9 to 25 km, so points in different boroughs would get almost the same values anyway. ChatGPT says one point is enough, but then says NYC is "geographically large" and suggests 3 to 5 weather locations, which contradicts its own recommendation.
 
@@ -284,7 +284,7 @@ One additional suggestion: keep precipitation and temperature separate rather th
 
 For a fair comparison, use exactly the same train/test split and evaluate RMSE for each experiment.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs gave my expected answer: use the weather at the pickup hour, because averaging over the trip needs the drop-off time, which we only know after the trip, so it would be leakage. I went with ChatGPT's response, because Claude's answer contains a claim that is wrong for our data (see below).
 
@@ -308,7 +308,7 @@ The code for load_weather() and add_weather() in the notebook section "Task 2.4 
 
 Not asked for this part.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Claude's code, since I only worked with Claude for this part.
 

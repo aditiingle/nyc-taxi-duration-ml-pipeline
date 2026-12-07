@@ -10,7 +10,7 @@
 ### Response from ChatGPT
 <Paste the full response>
 
-### Chosen response
+### Chosen response (human judgment)
 
 ### What I changed and why
 
@@ -23,6 +23,6 @@
 
 ### Response from ChatGPT
 
-### Chosen response
+### Chosen response (human judgment)
 
 ### What I changed and why

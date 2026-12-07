@@ -63,7 +63,7 @@ test = add_zones(test)
 
 Each dataset keeps all 400,000 trips and grows from 22 to 28 columns. Unmatched IDs get missing zone details. `validate="many_to_one"` raises an error if duplicate lookup IDs would multiply trips.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs gave me similar answers. Both say to use 2 left joins, which is what I was expecting. I still prefer Claude's response because the suggested function takes both Dataframes as parameters. It also checks that trip_id remains unique after the joins. Both also suggested to use merge validation to prevent duplicate location IDs from increasing the number of trips. 
 
@@ -124,7 +124,7 @@ Use LocationID as the join key. It is the only column that uniquely identifies a
 
 Use the location ID for both joins. Zone names can repeat across IDs, so `Zone → LocationID` is not guaranteed. Joining on a repeated name could duplicate trips. Match `PULocationID` and `DOLocationID` separately to `LocationID` using left joins.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs agree that LocationID should determine Borough, Zone, and service_zone and that joining on zone names could duplicate trips. I liked Claude's response more because it gave me examples of repeated zone names and provided some test code to check the functional dependencies in the actual dataset
 
@@ -179,7 +179,7 @@ Keep every trip with pickup or drop-off ID 264 or 265. Use the same left joins a
 
 Keep the borough value exactly as supplied in the lookup, including a missing value or placeholder. Both IDs exist in the lookup, so a missing borough for either one does not indicate a failed join.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs agreed that I should keep all trips containing location IDs 264 and 265. This is because cleaning comes after integration. I am going with ChatGPT's response because it recommends preserving the original lookup values and explains that a missing borough does not necessarily mean the join failed. 
 

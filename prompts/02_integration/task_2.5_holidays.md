@@ -63,7 +63,7 @@ One important consideration: holidays can affect trip duration differently depen
  
 For your experiment, compare the RMSE with and without the holiday feature. This will tell you whether it provides useful predictive information rather than assuming that more features automatically improve performance.
  
-### Chosen response
+### Chosen response (human judgment)
  
 Both ChatGPT and Claude recommended flagging nationwide holidays plus New York state holidays (global = True or US-NY in counties). I kept my expected answer, nationwide only. When I checked our JSON, Columbus Day is already listed as global, and the only other candidate in our months, Good Friday 2025, doesn't list US-NY. Both rules give the same 8 dates, so the simpler one wins. ChatGPT's idea of comparing RMSE with and without the flag is useful for the modeling step.
  
@@ -115,7 +115,7 @@ Note: These are the actual holiday dates, not substitute weekdays observed by fe
  
 For your dataset, these are the dates to flag as nationwide holidays.
  
-### Chosen response
+### Chosen response (human judgment)
  
 ChatGPT's list matched our JSON exactly: Jan 1, MLK Day, Jul 4 and Columbus Day in both years, 8 dates in total. Claude listed only 6 dates, because it said Nager.Date marks Columbus Day as global False. Our JSON has Columbus Day as both a global entry and a NY entry, so Claude was wrong about the data.
  
@@ -253,7 +253,7 @@ test_weather = add_holidays(test_weather, holidays)
  
 The functions preserve the original input DataFrames, and `validate="m:1"` ensures that each holiday date matches at most one row in the holiday lookup.
  
-### Chosen response
+### Chosen response (human judgment)
  
 I went with Claude's code. Both versions do the same join, but ChatGPT's usage overwrites train_weather and test_weather, so rerunning the cell would join the holidays twice. Claude's version creates train_holidays and test_holidays, which follows our notebook's pattern (train_zones, train_dist, train_weather). Claude also asserts that each holiday date is unique and dedupes repeated names with set().
  
@@ -308,7 +308,7 @@ A few clarifications:
  
 For your NYC taxi project, I would keep your existing eight rows exactly as they are. They correctly represent the nationwide holidays in your selected months.
  
-### Chosen response
+### Chosen response (human judgment)
  
 Both confirmed that the 8 dates match the official federal holidays, with no missing or wrong entries and no holidays in April. Claude also added that none fell on a weekend, so no observed-date shifts were needed, and corrected its earlier mistake: Columbus Day is global True in our file, so each year has 4 flagged days, not 3.
  
@@ -361,7 +361,7 @@ This is slightly cleaner pandas style.
  
 Overall, your functions are correct for your regression pipeline. The `is_holiday` feature is available at prediction time and is safe to use for both training and testing.
  
-### Chosen response
+### Chosen response (human judgment)
  
 Both said yes to all three: the row count stays the same, shared dates are handled, and there's no leakage. I mostly used Claude's answer because it explains why. It also says a trip with a missing pickup time still gets a 0 instead of being dropped, and it warns that running add_holidays twice on the same dataframe would break the holiday_name column.
  

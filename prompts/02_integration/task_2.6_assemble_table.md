@@ -81,7 +81,7 @@ Adjust the keys to match your actual joins.
 
 Overall, your results support the conclusion that integration preserved all 400,000 trips in both datasets, with no detected row multiplication, and that the tested functional dependencies hold. However, these checks do not prove that every joined value is semantically correct; reference-data accuracy and join-key correctness should also be validated.
 
-### Chosen response
+### Chosen response (human judgment)
 
 I went with both answers since they agreed on the main checks: making sure the row count stays at 400,000, all trip_ids remain unique, and 0 FD violations occur. They also both pointed out that we should check that the exact set of trip_ids matches before and after joining, and Claude flagged the different null counts between pickup_borough and pickup_zone, which makes sense because zones 264 and 265 are missing different fields.
 
@@ -138,7 +138,7 @@ One important distinction: **do not use&#x20;**`trip_duration_min`**&#x20;as a f
 
 Also, since 2025 is your test set, avoid using its target distribution to tune cleaning thresholds. Establish your rules using domain knowledge and training data, then apply them unchanged to the test set.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both Claude and ChatGPT agreed that we should create trip_duration_min here during integration and hold off on dropping any rows so our baseline model sees the raw data and we can measure the impact of cleaning later. I went with Claude's response because it strictly says not to drop anything yet, while ChatGPT suggested removing invalid rows right away. Claude also gave a reminder to keep tpep_pickup_datetime and tpep_dropoff_datetime for the cleaning step.
 
@@ -199,7 +199,7 @@ Also exclude `trip_id` because it is an identifier, not a meaningful predictive 
 
 The exact feature list ultimately depends on your prediction scenario, particularly whether the dropoff location is known when the prediction is made.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both Claude and ChatGPT agreed on the main post-trip leakage columns to exclude: tpep_dropoff_datetime, trip_distance, all fare and fee columns (fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge, total_amount, congestion_surcharge, Airport_fee), and the target trip_duration_min itself. I went with Claude's response because it caught payment_type, pointed out borderline fields like store_and_fwd_flag and RatecodeID, and separated non-feature columns like trip_id, year, and holiday_name.
 

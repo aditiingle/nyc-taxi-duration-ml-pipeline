@@ -72,7 +72,7 @@ Finally, since you are predicting trip duration, this feature is particularly us
 
 One final consideration: Keep the feature consistent between training (2024) and testing (2025), and calculate it without using any information from the actual trip outcome.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs agreed with my expected answer: use the distance between zone centroids and don't use OSRM, because setting it up is too risky for our timeline. I kept the straight-line distance in the projected coordinates (EPSG:2263) instead of switching to haversine. Both LLMs said the two methods are basically the same thing. They aren't exactly the same, but across a city the size of NYC the difference is tiny. Our version is also simpler, because we don't need to convert to latitude/longitude.
 
@@ -174,7 +174,7 @@ For your project, I would use EPSG:2263 for centroid calculations, EPSG:4326 for
 
 Official data source: NYC TLC Trip Record Data.
 
-### Chosen response
+### Chosen response (human judgment)
 
 Both LLMs gave the same coordinate system as my expected answer and as the file itself: EPSG:2263, in US survey feet. I followed Claude's answer: stay in the projected coordinates and convert feet to km. ChatGPT recommended converting to latitude/longitude and using haversine, but that adds a step and gives almost the same result over NYC, so I didn't follow it.
 
@@ -228,7 +228,7 @@ One important limitation: KNN uses distances between feature vectors, so many ze
 
 In short, keep the mathematically correct zero and let your models learn whether same-zone trips have different durations.
 
-### Chosen response
+### Chosen response (human judgment)
 
 The two LLMs disagreed here. Claude said not to keep 0 and to use half the zone's width (sqrt(area) / 2) instead. ChatGPT said to keep 0. For integration I went with ChatGPT's answer and my expected answer: keep 0. Integration should only join the data, and the baseline has to train on the raw integrated table, so changing the distance or adding new features belongs to the transformation step. Both LLMs suggested a same_zone flag, so I'm passing that on to the transformation step.
 
