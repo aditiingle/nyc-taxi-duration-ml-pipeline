@@ -91,7 +91,7 @@ Both of the LLMs agreed that trip_id should be excluded when I check for duplica
 
 ### What I changed and why
 
-I will use drop_duplicates() instead of making a function. I do not like Claude's suggestion of removing near-duplicates because some trips could have similar attributes. I will only remove exact duplicates while excluding trip_id and then I will check that the remaining trips IDs are still unique
+I used drop_duplicates() instead of making a function. I did not like Claude's suggestion of removing near-duplicates because some trips could have similar attributes. I only removed exact duplicates while excluding trip_id and then I checked that the remaining trips IDs were still unique
 
 
 ## Prompt 2: Wrong dates
@@ -178,7 +178,7 @@ Both LLMs recommended comparing the month and year of the pickup timestamp with 
 
 
 ### What I changed and why
-I will simplify ChatGPT's code by directly filtering the dataframes instead of making a function. The pickup timestamp is already in the correct format so no conversion is needed. Year and month columns are already integers. I wont follow Claude's suggestion of the one-day tolerance or keeping mismatched records in the test set
+I simplified ChatGPT's code by directly filtering the dataframes instead of making a function. The pickup timestamp is already in the correct format so no conversion was needed. Year and month columns are already integers. I didn't follow Claude's suggestion of the one-day tolerance or keeping mismatched records in the test set
 
 
 ## Prompt 3: Impossible durations
@@ -275,7 +275,7 @@ Both LLMs suggest taking out trips under 1 minute or over 180 minutes. Claude al
 
 
 ### What I changed and why
-I will change the max duration from 180 to 240 minutes which can potentially help to keep valid longer trips. Both LLMs used incorrect column names, which I will fix and use trip_duration_min, which is the actual target column in our datasets. The code can also be simplified by filtering both dataframes instead of making a function. I will not apply speed filtering or logarithmic transformation I want this cleaning to focus on removing unrealistic trip durations first. 
+I changed the max duration from 180 to 240 minutes which can potentially help to keep valid longer trips. Both LLMs used incorrect column names, which I fixed and use trip_duration_min, which is the actual target column in our datasets. The code was also simplified by filtering both dataframes instead of making a function. I did not apply speed filtering or logarithmic transformation because I wanted this cleaning to focus on removing unrealistic trip durations first. 
 
 
 ## Prompt 4: Negative charges
@@ -347,7 +347,7 @@ I liked Claude's response more because it recommends removing trips with negativ
 
 
 ### What I changed and why
-I will follow Claude's filtering code to both the train and test datasets instead of only train because I want the cleaning process to be consistent. I wont be using abs() to correct negative charges because we don't know whether these values are actually sign errors. I will also keep trips with zero charges because our cleaning rule only removes negative values
+I followed Claude's filtering code for both the train and test datasets instead of only the train dataset because I wanted the cleaning process to be consistent. I did not use abs() to correct negative charges because we don't know whether these values are actually sign errors. I also kept trips with zero charges because our cleaning rule only removes negative values
 
 
 ## Cleaning summary
@@ -367,7 +367,11 @@ Both datasets still contain 38 columns.
 
 ## Slide note
 
-- Removed duplicates, incorrect pickup dates, unrealistic trip
-  durations and negative charges.
+- Duplicates removed: 0 train, 0 test.
+- Wrong dates removed: 5 train, 1 test.
+- Impossible durations removed: 5,162 train, 8,508 test.
+- Negative charge filter: 6,050 train, 22,037 test removed.
 - Train: 400,000 → 388,783 rows.
 - Test: 400,000 → 369,454 rows.
+- Used Claude's alternative maximum duration of 240 minutes
+  instead of the recommended 180 minutes.
