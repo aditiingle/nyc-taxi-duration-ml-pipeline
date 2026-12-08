@@ -9,8 +9,7 @@ Plain text, code in code blocks, short answers.
 
 ### Validation
 
-I think I should use drop_duplicates() while excluding trip_id from the duplicate check because this attribute is unique for every record. I'll check this using Lab 5 and compare the row counts before and after removing duplicates.
-
+Using drop_duplicates() as learned in Lab 5, I checked for duplicate records while excluding trip_id. Both train and test remained at 400,000 rows and 38 columns. No duplicates were found, and all trip IDs remained unique in both datasets.
 
 ### Response from Claude
 Since `trip_id` is unique, it can't reveal duplicates. Compare every column except the ID instead.
@@ -103,9 +102,7 @@ Plain text, code in code blocks, short answers.
 
 ### Validation
 
-I think I should use .dt.month and .dt.year to compare the pickup date with the month and year columns. I'll keep only the records where both values match and validate this using Lab 5 and the row counts.
-
-Actual validation: Pending.
+Using .dt.month and .dt.year as learned in Lab 5, I compared the pickup dates with the original file's month and year. This removed 5 rows from train and 1 row from test, leaving 399,995 and 399,999 rows respectively. Both datasets still have 38 columns.
 
 ### Response from Claude
 Convert the pickup column to datetime, then compare its year and month to the file's `year` and `month` columns.
@@ -192,9 +189,7 @@ Plain text, code in code blocks, short answers.
 
 ### Validation
 
-I think I should remove trips with a duration under 1 minute or over 240 minutes because these are likely invalid or unrealistic taxi trips. I'll validate this using Lab 5, the row counts and the minimum and maximum durations after cleaning.
-
-Actual validation: Pending.
+Using the filtering approach from Lab 5, I removed trips with durations under 1 minute or over 240 minutes. This removed 5,162 rows from train and 8,508 rows from test. The remaining durations range from 1 to 228.25 minutes in train and 1 to 233.32 minutes in test. 
 
 ### Response from Claude
 Negative durations are always errors. Beyond that, set thresholds from domain sense plus the data's percentiles.
@@ -291,9 +286,7 @@ Plain text, code in code blocks, short answers.
 
 ### Validation
 
-I think I should remove trips where fare_amount or total_amount is negative because these records could represent refunds or reversed transactions. I'll compare the row counts before and after cleaning and verify that no negative values remain in either column.
-
-Actual validation: Pending.
+I filtered both datasets to keep only trips with non-negative fare_amount and total_amount values. This removed 6,050 rows from train and 22,037 rows from test. I checked both columns after filtering and confirmed that no negative charges remain in either dataset.
 
 ### Response from Claude
 Drop them from train. Negative fares are refunds, disputes, or voided trips, so their duration and distance are often unreliable too.
@@ -360,13 +353,21 @@ I will follow Claude's filtering code to both the train and test datasets instea
 ## Cleaning summary
 
 | Cleaning step | Train rows remaining | Test rows remaining | Train rows removed | Test rows removed |
-| --- | --- | --- | --- | --- |
-| Before cleaning | 400000 | 400000 | 0 | 0 |
-| Duplicates | Pending | Pending | Pending | Pending |
-| Wrong dates | Pending | Pending | Pending | Pending |
-| Impossible durations | Pending | Pending | Pending | Pending |
-| Negative charges | Pending | Pending | Pending | Pending |
+| --- | ---: | ---: | ---: | ---: |
+| Before cleaning | 400,000 | 400,000 | 0 | 0 |
+| Duplicates | 400,000 | 400,000 | 0 | 0 |
+| Wrong dates | 399,995 | 399,999 | 5 | 1 |
+| Impossible durations | 394,833 | 391,491 | 5,162 | 8,508 |
+| Negative charges | 388,783 | 369,454 | 6,050 | 22,037 |
+| **Total** | **388,783** | **369,454** | **11,217** | **30,546** |
+
+After completing the four cleaning steps, I removed 11,217 rows
+(2.80%) from train and 30,546 rows (7.64%) from test.
+Both datasets still contain 38 columns.
 
 ## Slide note
 
-Pending.
+- Removed duplicates, incorrect pickup dates, unrealistic trip
+  durations and negative charges.
+- Train: 400,000 → 388,783 rows.
+- Test: 400,000 → 369,454 rows.
