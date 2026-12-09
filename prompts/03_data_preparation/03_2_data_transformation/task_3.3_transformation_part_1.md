@@ -1,5 +1,6 @@
 # Task 3.3: Transformation Part 1 (time and distance features)
 By: Mayar Rekmani
+nLLMs used: ChatGPT (GPT-5, free version) and Claude (Sonnet 4.5).
 
 ## Prompt 1: Time features
 
